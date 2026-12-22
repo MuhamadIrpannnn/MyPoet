@@ -1,41 +1,36 @@
-# POET — Barcelona Website 🌹
+# Little Things — Private Space ♡
 
-Website perkenalan FC Barcelona yang dibuat khusus buat Poet.
+Website sederhana berbasis HTML/CSS/JS statis yang di-deploy lewat GitHub Pages:
+https://muhamadirpannnn.github.io/MyPoet/
+
+## Alur Halaman
+
+1. **`index.html`** — Menu awal masuk dengan tampilan ala kata sandi 8 angka (keypad & keyboard). Saat angka yang benar dimasukkan, halaman otomatis terbuka dengan animasi menuju menu pilihan 3 ruang tanpa tombol "Open".
+2. **`nostalgia.html`** — *Chapter 01: Ruang Nostalgia* (kenangan lama & musik latar).
+3. **`ruang-comingsoon.html`** — *Chapter 02: Ruang Cerita* (halaman coming soon).
+4. **`ruang-kesehatan.html`** — *Chapter 03: Ruang Bertumbuh* (catatan ringan seputar kesehatan).
 
 ## Struktur Folder
 
-```
-POET/
-├── index.html              ← File utama, buka ini di browser
+```text
+MyPoet/
+├── index.html              ← Menu awal (PIN otomatis) + beranda 3 ruang
+├── nostalgia.html          ← Ruang Nostalgia
+├── ruang-comingsoon.html   ← Ruang Cerita (coming soon)
+├── ruang-kesehatan.html    ← Ruang Bertumbuh
+├── ruang1.html             ← File lama (tidak terhubung dari menu utama)
+├── style.css               ← Stylesheet lama (tidak dipakai halaman aktif)
 ├── assets/
-│   ├── css/
-│   │   └── style.css       ← Semua styling website
-│   ├── js/
-│   │   └── main.js         ← Animasi scroll & interaksi
-│   └── images/
-│       └── (taruh foto di sini)
+│   └── images/             ← Foto, video, dan audio
 └── README.md
 ```
 
-## Cara Pakai
+## Cara Mengubah Kode Masuk
 
-1. Buka file `index.html` di browser — website langsung jalan, tidak perlu install apapun.
+Buka `index.html`, lalu ubah baris ini di dalam tag `<script>`:
 
-## Cara Ganti Foto (Section Closing)
-
-1. Taruh foto kamu di folder `assets/images/` — contoh: `foto.jpg`
-2. Buka `index.html`
-3. Cari bagian `<!-- CARA GANTI FOTO -->`
-4. Ganti bagian `<div class="photo-placeholder">` dengan:
-
-```html
-<img src="assets/images/foto.jpg" alt="Foto" />
+```js
+const SECRET_CODE = '12052026';
 ```
 
-## Warna Barcelona
-
-| Nama    | Kode     |
-|---------|----------|
-| Biru    | #004D98  |
-| Merah   | #A50044  |
-| Kuning  | #FFED02  |
+> Catatan: kode ini dibuat untuk pengalaman masuk yang lebih seru (bukan sistem keamanan/verifikasi ketat).

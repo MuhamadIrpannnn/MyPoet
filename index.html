@@ -1,13 +1,1046 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b36"><title>Little Things — Private Space</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#101b36;--red:#b52d48;--rose:#e77b8b;--cream:#fff8f2;--gold:#d9ad72;--sans:'DM Sans',sans-serif;--serif:'Playfair Display',serif}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 15%,#27385b 0,transparent 34%),radial-gradient(ellipse at 85% 75%,#421e35 0,transparent 35%),var(--navy);color:var(--cream);font-family:var(--sans);overflow-x:hidden}button,input{font:inherit}.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}.orn{position:fixed;pointer-events:none;color:#e77b8b20;font:clamp(5rem,15vw,12rem) var(--serif)}.orn.a{left:-35px;top:13%}.orn.b{right:-28px;bottom:5%;transform:rotate(-18deg)}.shell{position:relative;z-index:1;width:min(1050px,calc(100% - 36px));margin:auto;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:55px 0}.panel{width:100%;max-width:850px;border:1px solid #ffffff1b;background:linear-gradient(145deg,#ffffff0c,#ffffff04);border-radius:32px;box-shadow:0 30px 90px #050a18a8;backdrop-filter:blur(16px);padding:clamp(25px,5vw,54px);position:relative;overflow:hidden}.panel:before,.panel:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #e77b8b22;border-radius:50%;pointer-events:none}.panel:before{right:-100px;top:-90px}.panel:after{left:-110px;bottom:-120px;width:240px;height:240px}.center{ text-align:center;max-width:600px;margin:auto;position:relative;z-index:1}.crest{font-size:3rem;filter:drop-shadow(0 0 18px #e77b8b55);margin-bottom:12px}.eyebrow{display:inline-block;color:#f1bdc6;border:1px solid #e77b8b55;background:#b52d4822;border-radius:40px;padding:7px 14px;font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font:600 clamp(2.5rem,7vw,4.7rem)/1.07 var(--serif);margin:20px 0 14px;letter-spacing:-.03em}h1 em{color:#f0a5b2}p{color:#c2cada;line-height:1.8}.intro{font-size:1rem;max-width:530px;margin:0 auto 25px}.divider{display:flex;align-items:center;gap:13px;justify-content:center;margin:22px 0;color:var(--gold)}.divider:before,.divider:after{content:"";height:1px;width:65px;background:linear-gradient(90deg,transparent,#d9ad72)}.divider:after{transform:rotate(180deg)}.field{display:flex;gap:9px;max-width:420px;margin:24px auto 10px}.field input{min-width:0;flex:1;background:#0d1730;border:1px solid #ffffff2c;border-radius:14px;padding:15px 16px;color:white;outline:none;letter-spacing:.2em}.field input:focus{border-color:#e77b8b;box-shadow:0 0 0 3px #e77b8b22}.btn{border:0;border-radius:14px;padding:14px 19px;background:linear-gradient(135deg,#c33c55,#92243b);color:white;font-weight:800;cursor:pointer;box-shadow:0 9px 25px #b52d4844;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.error{min-height:24px;color:#ff9ba9;font-size:.83rem}.hint{font-size:.75rem;color:#8995ac;margin-top:12px}.hidden{display:none!important}.menu-head{text-align:center;position:relative;z-index:1}.menu-head h1{font-size:clamp(2.5rem,6vw,4rem)}.menu-head p{max-width:570px;margin:0 auto}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:35px;position:relative;z-index:1}.card{display:flex;flex-direction:column;min-height:260px;text-decoration:none;color:inherit;border:1px solid #ffffff20;border-radius:23px;padding:22px;background:linear-gradient(150deg,#ffffff12,#ffffff06);transition:transform .25s,border-color .25s,background .25s;position:relative;overflow:hidden}.card:hover{transform:translateY(-7px);border-color:#e77b8b88;background:linear-gradient(150deg,#b52d482b,#ffffff0a)}.card:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #ffffff0c;border-radius:50%;right:-65px;bottom:-55px}.card .icon{font-size:2.3rem;margin-bottom:20px}.card small{font-size:.68rem;color:#efa6b2;letter-spacing:.13em;font-weight:800}.card h2{font:600 1.55rem var(--serif);margin:8px 0}.card p{font-size:.86rem;margin:0 0 18px;line-height:1.65}.go{margin-top:auto;color:#f0a5b2;font-weight:800;font-size:.8rem}.foot{text-align:center;color:#8792a8;font-size:.75rem;margin-top:30px;position:relative;z-index:1}.topline{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:1}.wordmark{font:italic 1.1rem var(--serif);color:#f2c5cc}.logout{background:transparent;border:1px solid #ffffff25;color:#bdc6d6;border-radius:30px;padding:8px 13px;font-size:.75rem;cursor:pointer}@media(max-width:700px){.cards{grid-template-columns:1fr}.card{min-height:unset;padding:20px}.card .icon{margin-bottom:10px}.panel{border-radius:25px}.shell{padding:25px 0}.field{flex-direction:column}.field .btn{width:100%}.topline{align-items:flex-start}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head><body><div class="stars" id="stars"></div><div class="orn a">✧</div><div class="orn b">♡</div><main class="shell">
-<section class="panel" id="gate"><div class="center"><div class="crest">🗝️</div><span class="eyebrow">A PRIVATE LITTLE PLACE</span><h1>A little space,<br><em>just for Dede.</em></h1><p class="intro">Ada beberapa hal kecil yang Abam simpan di sini. Masuk dulu, ya—setelah itu Dede bisa memilih ruang mana yang ingin dibuka.</p><div class="divider">✦</div><form id="unlock"><div class="field"><input id="pass" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan tanggal rahasia" aria-label="Password" required><button class="btn" type="submit">Open ♡</button></div><div class="error" id="error" aria-live="polite"></div></form><div class="hint">A small key to a little collection of memories.</div></div></section>
-<section class="panel hidden" id="home"><div class="topline"><div class="wordmark">♡ little things, kept here</div><button class="logout" id="lock">Kunci kembali ↗</button></div><div class="menu-head"><div class="crest">✦ 🌹 ✦</div><span class="eyebrow">WELCOME TO YOUR LITTLE CORNER</span><h1>Hai, Dede.</h1><p>Selamat datang. Di sini ada beberapa ruang dengan cerita yang berbeda. Pilih saja yang ingin Dede kunjungi lebih dulu.</p><div class="divider">♡</div></div>
-<div class="cards"><a class="card" href="nostalgia.html"><div class="icon">📷</div><small>CHAPTER 01</small><h2>Ruang Nostalgia</h2><p>Untuk cerita lama, momen kecil, dan hal-hal yang tetap hangat saat diingat kembali.</p><span class="go">Buka kenangan ↗</span></a><a class="card" href="ruang-comingsoon.html"><div class="icon">💌</div><small>CHAPTER 02</small><h2>Ruang Cerita</h2><p>Tempat untuk pesan-pesan kecil dan cerita yang mungkin belum selesai ditulis.</p><span class="go">Masuk ke ruang ini ↗</span></a><a class="card" href="ruang-kesehatan.html"><div class="icon">🌷</div><small>CHAPTER 03</small><h2>Ruang Bertumbuh</h2><p>Catatan sederhana tentang merawat diri, memahami tubuh, dan menjaga hari esok.</p><span class="go">Baca suratnya ↗</span></a></div><div class="foot">Made with care by Abam · For Dede ♡</div></section></main>
-<script>
-const root=document.getElementById('stars');for(let i=0;i<75;i++){const s=document.createElement('i');s.className='star';const z=Math.random()*2.5+.5;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.opacity=Math.random()*.65;s.style.animationDelay=Math.random()*4+'s';root.appendChild(s)}
-const gate=document.getElementById('gate'),home=document.getElementById('home'),form=document.getElementById('unlock'),pass=document.getElementById('pass'),error=document.getElementById('error');const key='6b3cc1759ad49999f91bcc172680f7c6f2828607a1ae8f178d718796ed948663';function showHome(){gate.classList.add('hidden');home.classList.remove('hidden')}if(sessionStorage.getItem('little-space-open')==='yes')showHome();form.addEventListener('submit',async e=>{e.preventDefault();const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(pass.value));const hex=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');if(hex===key){sessionStorage.setItem('little-space-open','yes');error.textContent='';showHome()}else{error.textContent='Tanggalnya belum tepat. Coba sekali lagi, Dede.';pass.value='';pass.focus()}});document.getElementById('lock').addEventListener('click',()=>{sessionStorage.removeItem('little-space-open');home.classList.add('hidden');gate.classList.remove('hidden');pass.value=''});
-</script></body></html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101b36" />
+  <meta name="description" content="Little Things — ruang kecil berisi kenangan, cerita, dan catatan hangat untuk Dede." />
+  <title>Little Things — Private Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #101b36;
+      --navy-deep: #0b1429;
+      --red: #b52d48;
+      --rose: #e77b8b;
+      --rose-soft: #f1bdc6;
+      --cream: #fff8f2;
+      --muted: #c2cada;
+      --subtle: #8995ac;
+      --gold: #d9ad72;
+      --border: rgba(255, 255, 255, 0.12);
+      --sans: 'DM Sans', sans-serif;
+      --serif: 'Playfair Display', serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse at 14% 14%, #27385b 0, transparent 36%),
+        radial-gradient(ellipse at 86% 78%, #471d36 0, transparent 38%),
+        var(--navy);
+      color: var(--cream);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* ── Background decorations ── */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      to {
+        opacity: 0.12;
+        transform: scale(0.5);
+      }
+    }
+
+    .orn {
+      position: fixed;
+      pointer-events: none;
+      color: rgba(231, 123, 139, 0.13);
+      font: clamp(4.5rem, 14vw, 11rem) var(--serif);
+      user-select: none;
+      z-index: 0;
+    }
+
+    .orn.a {
+      left: -32px;
+      top: 12%;
+    }
+
+    .orn.b {
+      right: -24px;
+      bottom: 5%;
+      transform: rotate(-16deg);
+    }
+
+    /* Sparkle burst on unlock */
+    .burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      overflow: hidden;
+    }
+
+    .burst-item {
+      position: fixed;
+      left: 50%;
+      top: 46%;
+      font-size: 1.15rem;
+      opacity: 0;
+      animation: burstFly 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* ── Main shell & glass panel ── */
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(980px, calc(100% - 32px));
+      margin: auto;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 0;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 860px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+      border-radius: 32px;
+      box-shadow: 0 32px 96px rgba(5, 10, 24, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: clamp(26px, 5vw, 52px);
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .panel::before,
+    .panel::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(231, 123, 139, 0.14);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .panel::before {
+      width: 190px;
+      height: 190px;
+      right: -95px;
+      top: -90px;
+    }
+
+    .panel::after {
+      width: 240px;
+      height: 240px;
+      left: -115px;
+      bottom: -120px;
+    }
+
+    .panel.gate-panel {
+      max-width: 520px;
+      padding: clamp(28px, 5vw, 44px) clamp(22px, 5vw, 42px);
+    }
+
+    .panel.leaving {
+      opacity: 0;
+      transform: scale(0.96) translateY(-10px);
+    }
+
+    .panel.entering {
+      animation: panelIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes panelIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ── Typography ── */
+    .center {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .crest {
+      font-size: 2.5rem;
+      line-height: 1;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 18px rgba(231, 123, 139, 0.45));
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .crest.unlocked {
+      transform: scale(1.22) rotate(-8deg);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--rose-soft);
+      border: 1px solid rgba(231, 123, 139, 0.35);
+      background: rgba(181, 45, 72, 0.16);
+      border-radius: 40px;
+      padding: 6px 14px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font: 600 clamp(2.15rem, 6vw, 3.35rem) / 1.1 var(--serif);
+      margin: 16px 0 10px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      color: #f0a5b2;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .intro {
+      font-size: 0.94rem;
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin: 20px 0 18px;
+      color: var(--gold);
+      font-size: 0.85rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 58px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+
+    .divider::after {
+      transform: rotate(180deg);
+    }
+
+    /* ── Interactive PIN Gate ── */
+    .pin-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d7be94;
+      margin-bottom: 14px;
+    }
+
+    .pin-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 10px;
+      cursor: text;
+    }
+
+    .pin-wrap.shake {
+      animation: shake 0.42s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      38% { transform: translateX(7px); }
+      58% { transform: translateX(-5px); }
+      78% { transform: translateX(4px); }
+    }
+
+    .pin-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pin-sep {
+      color: rgba(217, 173, 114, 0.45);
+      font-size: 0.9rem;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .pin-slot {
+      width: 34px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(11, 20, 41, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .pin-slot.active {
+      border-color: rgba(231, 123, 139, 0.65);
+      box-shadow: 0 0 0 3px rgba(231, 123, 139, 0.16);
+    }
+
+    .pin-slot.filled {
+      border-color: rgba(240, 165, 178, 0.55);
+      background: linear-gradient(155deg, rgba(181, 45, 72, 0.26), rgba(11, 20, 41, 0.85));
+      transform: scale(1.04);
+    }
+
+    .pin-slot.filled::after {
+      content: "♡";
+      font-size: 0.95rem;
+      color: #f6b6c2;
+      animation: dotPop 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pin-slot.filled.show-digit::after {
+      content: attr(data-digit);
+      font-size: 1.05rem;
+      color: var(--cream);
+    }
+
+    .pin-slot.wrong {
+      border-color: rgba(255, 118, 138, 0.85);
+      background: rgba(181, 45, 72, 0.34);
+    }
+
+    .pin-slot.success {
+      border-color: rgba(217, 173, 114, 0.9);
+      background: linear-gradient(145deg, rgba(217, 173, 114, 0.3), rgba(181, 45, 72, 0.32));
+      box-shadow: 0 0 18px rgba(217, 173, 114, 0.32);
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    .pin-slot.success::after {
+      color: #ffe3ab;
+    }
+
+    @keyframes dotPop {
+      from { transform: scale(0.4); opacity: 0.2; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .pin-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .peek-btn {
+      border: 0;
+      background: transparent;
+      color: var(--subtle);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 99px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .peek-btn:hover {
+      color: var(--rose-soft);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .status {
+      min-height: 22px;
+      font-size: 0.82rem;
+      color: #ff9ba9;
+      margin: 4px 0 14px;
+      transition: color 0.2s ease;
+    }
+
+    .status.ok {
+      color: #f3d296;
+      font-weight: 600;
+    }
+
+    /* Hidden real input for seamless desktop typing & paste */
+    .sr-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Glass numeric keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 276px;
+      margin: 0 auto;
+    }
+
+    .key {
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--cream);
+      font-size: 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+      user-select: none;
+    }
+
+    .key:hover {
+      background: rgba(231, 123, 139, 0.14);
+      border-color: rgba(231, 123, 139, 0.35);
+    }
+
+    .key:active {
+      transform: scale(0.93);
+      background: rgba(181, 45, 72, 0.28);
+    }
+
+    .key.fn {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .hint {
+      font-size: 0.74rem;
+      color: var(--subtle);
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+
+    /* ── Home menu ── */
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 18px;
+    }
+
+    .wordmark {
+      font: italic 1.08rem var(--serif);
+      color: #f2c5cc;
+    }
+
+    .logout {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cfd6e3;
+      border-radius: 30px;
+      padding: 8px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .logout:hover {
+      background: rgba(181, 45, 72, 0.22);
+      border-color: rgba(231, 123, 139, 0.45);
+      color: #fff;
+    }
+
+    .menu-head {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .menu-head h1 {
+      font-size: clamp(2.4rem, 6vw, 3.85rem);
+    }
+
+    .menu-head p {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 256px;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 24px;
+      padding: 24px 22px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel.entering .card {
+      animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .panel.entering .card:nth-child(1) { animation-delay: 0.08s; }
+    .panel.entering .card:nth-child(2) { animation-delay: 0.16s; }
+    .panel.entering .card:nth-child(3) { animation-delay: 0.24s; }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      right: -60px;
+      bottom: -54px;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(231, 123, 139, 0.55);
+      background: linear-gradient(155deg, rgba(181, 45, 72, 0.2), rgba(255, 255, 255, 0.05));
+      box-shadow: 0 18px 40px rgba(5, 10, 24, 0.35);
+    }
+
+    .card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+    }
+
+    .card small {
+      font-size: 0.68rem;
+      color: #efa6b2;
+      letter-spacing: 0.13em;
+      font-weight: 800;
+    }
+
+    .card h2 {
+      font: 600 1.5rem var(--serif);
+      margin: 8px 0;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      margin: 0 0 18px;
+      line-height: 1.65;
+    }
+
+    .go {
+      margin-top: auto;
+      color: #f0a5b2;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 0.75rem;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 720px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: unset;
+        padding: 20px;
+      }
+
+      .card .icon {
+        margin-bottom: 10px;
+      }
+
+      .panel {
+        border-radius: 26px;
+      }
+
+      .shell {
+        padding: 20px 0;
+      }
+
+      .topline {
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .pin-wrap {
+        gap: 6px;
+      }
+
+      .pin-group {
+        gap: 4px;
+      }
+
+      .pin-slot {
+        width: 28px;
+        height: 40px;
+        border-radius: 10px;
+      }
+
+      .keypad {
+        max-width: 248px;
+        gap: 8px;
+      }
+
+      .key {
+        height: 50px;
+        border-radius: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="orn a" aria-hidden="true">✧</div>
+  <div class="orn b" aria-hidden="true">♡</div>
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <main class="shell">
+    <!-- ── Entry Gate (Auto-unlock PIN) ── -->
+    <section class="panel gate-panel" id="gate" aria-label="Menu masuk">
+      <div class="center">
+        <div class="crest" id="gateCrest">🗝️</div>
+        <span class="eyebrow">A Private Little Place</span>
+        <h1>A little space,<br /><em>just for Dede.</em></h1>
+        <p class="intro">Ada beberapa ruang kecil yang Abam simpan di sini. Ketik tanggal spesialnya dulu, nanti langsung terbuka sendiri.</p>
+        <div class="divider">✦</div>
+
+        <div class="pin-label">Masukkan 8 angka tanggal spesial</div>
+
+        <!-- Hidden input so keyboard typing & paste work naturally -->
+        <input
+          id="pinInput"
+          class="sr-input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="8"
+          aria-label="Masukkan 8 angka rahasia"
+        />
+
+        <!-- 8 visual slots grouped DD · MM · YYYY -->
+        <div class="pin-wrap" id="pinWrap" role="group" aria-label="Kolom 8 angka">
+          <div class="pin-group">
+            <span class="pin-slot" data-index="0"></span>
+            <span class="pin-slot" data-index="1"></span>
+          </div>
+          <span class="pin-sep" aria-hidden="true">·</span>
+          <div class="pin-group">
+            <span class="pin-slot" data-index="2"></span>
+            <span class="pin-slot" data-index="3"></span>
+          </div>
+          <span class="pin-sep" aria-hidden="true">·</span>
+          <div class="pin-group">
+            <span class="pin-slot" data-index="4"></span>
+            <span class="pin-slot" data-index="5"></span>
+            <span class="pin-slot" data-index="6"></span>
+            <span class="pin-slot" data-index="7"></span>
+          </div>
+        </div>
+
+        <div class="pin-tools">
+          <button type="button" class="peek-btn" id="peekBtn" aria-pressed="false">Lihat angka</button>
+        </div>
+
+        <div class="status" id="status" aria-live="polite"></div>
+
+        <!-- Touch-friendly numeric keypad -->
+        <div class="keypad" id="keypad" aria-label="Tombol angka">
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key fn" data-action="clear" aria-label="Hapus semua">Hapus</button>
+          <button type="button" class="key" data-key="0">0</button>
+          <button type="button" class="key fn" data-action="back" aria-label="Hapus satu angka">⌫</button>
+        </div>
+
+        <div class="hint">Otomatis terbuka saat angkanya tepat — tidak perlu tekan tombol masuk.</div>
+      </div>
+    </section>
+
+    <!-- ── Home Menu (Room Selection) ── -->
+    <section class="panel hidden" id="home" aria-label="Pilihan ruang">
+      <div class="topline">
+        <div class="wordmark">♡ little things, kept here</div>
+        <button type="button" class="logout" id="lockBtn">Kunci kembali ↗</button>
+      </div>
+
+      <div class="menu-head">
+        <div class="crest">✦ 🌹 ✦</div>
+        <span class="eyebrow">Welcome to Your Little Corner</span>
+        <h1>Hai, Dede.</h1>
+        <p>Selamat datang. Di sini ada beberapa ruang dengan cerita yang berbeda. Pilih saja yang ingin Dede kunjungi lebih dulu.</p>
+        <div class="divider">♡</div>
+      </div>
+
+      <div class="cards">
+        <a class="card" href="nostalgia.html">
+          <div class="icon">📷</div>
+          <small>CHAPTER 01</small>
+          <h2>Ruang Nostalgia</h2>
+          <p>Untuk cerita lama, momen kecil, dan hal-hal yang tetap hangat saat diingat kembali.</p>
+          <span class="go">Buka kenangan ↗</span>
+        </a>
+
+        <a class="card" href="ruang-comingsoon.html">
+          <div class="icon">💌</div>
+          <small>CHAPTER 02</small>
+          <h2>Ruang Cerita</h2>
+          <p>Tempat untuk pesan-pesan kecil dan cerita yang mungkin belum selesai ditulis.</p>
+          <span class="go">Masuk ke ruang ini ↗</span>
+        </a>
+
+        <a class="card" href="ruang-kesehatan.html">
+          <div class="icon">🌷</div>
+          <small>CHAPTER 03</small>
+          <h2>Ruang Bertumbuh</h2>
+          <p>Catatan sederhana tentang merawat diri, memahami tubuh, dan menjaga hari esok.</p>
+          <span class="go">Baca suratnya ↗</span>
+        </a>
+      </div>
+
+      <div class="foot">Made with care by Abam · For Dede ♡</div>
+    </section>
+  </main>
+
+  <script>
+    // Ubah angka rahasia di sini kalau nanti mau ganti tanggal.
+    const SECRET_CODE = '12052026';
+    const SESSION_KEY = 'little-space-open';
+
+    // ── Twinkling background stars ──
+    const starsRoot = document.getElementById('stars');
+    for (let i = 0; i < 75; i++) {
+      const star = document.createElement('i');
+      star.className = 'star';
+      const size = Math.random() * 2.4 + 0.6;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.opacity = `${Math.random() * 0.65 + 0.1}`;
+      star.style.setProperty('--d', `${2.2 + Math.random() * 3.4}s`);
+      star.style.animationDelay = `${Math.random() * 4}s`;
+      starsRoot.appendChild(star);
+    }
+
+    // ── Elements ──
+    const gate = document.getElementById('gate');
+    const home = document.getElementById('home');
+    const gateCrest = document.getElementById('gateCrest');
+    const pinInput = document.getElementById('pinInput');
+    const pinWrap = document.getElementById('pinWrap');
+    const slots = [...document.querySelectorAll('.pin-slot')];
+    const keypad = document.getElementById('keypad');
+    const peekBtn = document.getElementById('peekBtn');
+    const statusEl = document.getElementById('status');
+    const lockBtn = document.getElementById('lockBtn');
+    const burstLayer = document.getElementById('burstLayer');
+
+    let value = '';
+    let showDigits = false;
+    let lockedOut = false;
+
+    function showHome(withAnimation = true) {
+      gate.classList.add('hidden');
+      gate.classList.remove('leaving');
+      home.classList.remove('hidden');
+      if (withAnimation) {
+        home.classList.remove('entering');
+        void home.offsetWidth;
+        home.classList.add('entering');
+      }
+    }
+
+    function showGate() {
+      value = '';
+      lockedOut = false;
+      gateCrest.textContent = '🗝️';
+      gateCrest.classList.remove('unlocked');
+      statusEl.textContent = '';
+      statusEl.classList.remove('ok');
+      renderSlots();
+      home.classList.add('hidden');
+      gate.classList.remove('hidden', 'leaving');
+      gate.classList.add('entering');
+    }
+
+    function renderSlots(state = '') {
+      slots.forEach((slot, i) => {
+        slot.classList.remove('active', 'filled', 'wrong', 'success', 'show-digit');
+        slot.removeAttribute('data-digit');
+
+        if (i < value.length) {
+          slot.classList.add('filled');
+          slot.dataset.digit = value[i];
+          if (showDigits) slot.classList.add('show-digit');
+        } else if (i === value.length && !state) {
+          slot.classList.add('active');
+        }
+
+        if (state) slot.classList.add(state);
+      });
+    }
+
+    function launchBurst() {
+      burstLayer.innerHTML = '';
+      const symbols = ['♡', '✦', '✧', '♥', '✿'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-item';
+        el.textContent = symbols[i % symbols.length];
+        el.style.color = i % 2 === 0 ? '#f4b5c2' : '#e7c183';
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 90 + Math.random() * 110;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 60}deg`);
+        burstLayer.appendChild(el);
+      }
+      setTimeout(() => {
+        burstLayer.innerHTML = '';
+      }, 950);
+    }
+
+    function checkCode() {
+      if (value.length < SECRET_CODE.length || lockedOut) return;
+      lockedOut = true;
+
+      if (value === SECRET_CODE) {
+        sessionStorage.setItem(SESSION_KEY, 'yes');
+        gateCrest.textContent = '✨';
+        gateCrest.classList.add('unlocked');
+        statusEl.textContent = 'Terbuka! Selamat datang, Dede ♡';
+        statusEl.classList.add('ok');
+        renderSlots('success');
+        launchBurst();
+
+        setTimeout(() => {
+          gate.classList.add('leaving');
+        }, 420);
+
+        setTimeout(() => {
+          showHome(true);
+          lockedOut = false;
+        }, 820);
+      } else {
+        statusEl.textContent = 'Hmm, tanggalnya belum pas. Coba lagi pelan-pelan, ya.';
+        statusEl.classList.remove('ok');
+        renderSlots('wrong');
+        pinWrap.classList.remove('shake');
+        void pinWrap.offsetWidth;
+        pinWrap.classList.add('shake');
+
+        setTimeout(() => {
+          value = '';
+          lockedOut = false;
+          renderSlots();
+        }, 720);
+      }
+    }
+
+    function pushDigit(digit) {
+      if (lockedOut || value.length >= SECRET_CODE.length) return;
+      if (!/^\d$/.test(digit)) return;
+      value += digit;
+      statusEl.textContent = '';
+      statusEl.classList.remove('ok');
+      renderSlots();
+      if (value.length === SECRET_CODE.length) checkCode();
+    }
+
+    function backspace() {
+      if (lockedOut || value.length === 0) return;
+      value = value.slice(0, -1);
+      statusEl.textContent = '';
+      renderSlots();
+    }
+
+    function clearAll() {
+      if (lockedOut) return;
+      value = '';
+      statusEl.textContent = '';
+      renderSlots();
+    }
+
+    // ── Event bindings ──
+    keypad.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.key !== undefined) {
+        pushDigit(btn.dataset.key);
+      } else if (btn.dataset.action === 'back') {
+        backspace();
+      } else if (btn.dataset.action === 'clear') {
+        clearAll();
+      }
+    });
+
+    pinWrap.addEventListener('click', () => {
+      pinInput.focus();
+    });
+
+    pinInput.addEventListener('input', () => {
+      if (lockedOut) {
+        pinInput.value = '';
+        return;
+      }
+      const digits = pinInput.value.replace(/\D/g, '').slice(0, SECRET_CODE.length);
+      pinInput.value = '';
+      for (const d of digits) pushDigit(d);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!home.classList.contains('hidden')) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        backspace();
+      } else if (e.key === 'Escape' || e.key === 'Delete') {
+        e.preventDefault();
+        clearAll();
+      } else if (document.activeElement !== pinInput && /^\d$/.test(e.key)) {
+        e.preventDefault();
+        pushDigit(e.key);
+      }
+    });
+
+    window.addEventListener('paste', (e) => {
+      if (home.classList.contains('hidden') === false || lockedOut) return;
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      const digits = text.replace(/\D/g, '').slice(0, SECRET_CODE.length - value.length);
+      if (digits) {
+        e.preventDefault();
+        for (const d of digits) pushDigit(d);
+      }
+    });
+
+    peekBtn.addEventListener('click', () => {
+      showDigits = !showDigits;
+      peekBtn.textContent = showDigits ? 'Sembunyikan angka' : 'Lihat angka';
+      peekBtn.setAttribute('aria-pressed', String(showDigits));
+      renderSlots();
+    });
+
+    lockBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      showGate();
+    });
+
+    // ── Initial state ──
+    if (sessionStorage.getItem(SESSION_KEY) === 'yes') {
+      showHome(false);
+    } else {
+      renderSlots();
+    }
+  </script>
+</body>
+</html>
