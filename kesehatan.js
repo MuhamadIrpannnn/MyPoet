@@ -8,3 +8,11 @@ d.forEach(x=>x.onclick=()=>{x.setAttribute('aria-pressed',x.getAttribute('aria-p
 const c=[...document.querySelectorAll('.check input')];
 c.forEach(x=>x.addEventListener('change',()=>{if(c.every(y=>y.checked))fall(['🌷','🎉','💗'],30)}));
 })();
+(()=>{
+document.querySelectorAll('section.story').forEach(s=>{const g=document.createElement('div');g.className='garden';g.setAttribute('aria-hidden','true');g.innerHTML=['🌷','🌿','🌼','🌿','🌸'].map(f=>`<span>${f}</span>`).join('');s.after(g)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('kin');io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('.story-card').forEach(c=>io.observe(c));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const fly=()=>{if(document.hidden)return;const b=document.createElement('span');b.className='fly';b.textContent='🦋';b.setAttribute('aria-hidden','true');b.style.top=20+Math.random()*50+'vh';document.body.appendChild(b);setTimeout(()=>b.remove(),11000)};
+setTimeout(fly,1500);setInterval(fly,13000);
+})();

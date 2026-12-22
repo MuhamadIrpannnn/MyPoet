@@ -25,3 +25,19 @@ body{background-color:#fff6f1;background-image:radial-gradient(#e36b7922 1.5px,t
 @keyframes kFall{to{translate:60px 110vh;rotate:360deg}}
 .check:has(input:checked){background:#dcebe4;border-radius:12px;animation:kPop .4s}
 @media(prefers-reduced-motion:reduce){.petal{display:none}.side-doodle,.note.flip,.drops button,.check{animation:none!important}}
+.heartbeat{font-size:3.4rem;animation:kBeat 1.3s ease-in-out infinite}
+@keyframes kBeat{15%,45%{scale:1.2}30%{scale:1}}
+.duo{display:flex;justify-content:center;align-items:center;gap:14px;font-size:2.8rem}
+.duo span{animation:kSway 1.8s ease-in-out infinite alternate}.duo span:last-child{animation-direction:alternate-reverse}
+.duo i{color:#e36b79;font-style:normal;animation:kBeat 1.3s infinite}
+@keyframes kSway{from{rotate:-10deg}to{rotate:10deg;translate:0 -6px}}
+.note{animation:kSway2 3s ease-in-out infinite alternate}.note:nth-child(even){animation-delay:-1.5s}.note.flip{animation:kFlip .5s}
+@keyframes kSway2{to{translate:0 -7px}}
+.garden{display:flex;justify-content:space-around;font-size:1.8rem;margin:34px 0}
+.garden span{transform-origin:bottom;animation:kSway 2s ease-in-out infinite alternate}.garden span:nth-child(even){animation-delay:-1s}
+.fly{position:fixed;z-index:12;left:-40px;font-size:1.6rem;pointer-events:none;animation:kFly 11s linear forwards}
+@keyframes kFly{25%{translate:30vw -60px}50%{translate:55vw 30px}75%{translate:80vw -40px}to{translate:120vw 0}}
+.story-card h3{transition:translate .5s}.story-card.kin h3{animation:kIn .8s ease}
+@keyframes kIn{from{translate:-26px 0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.heartbeat,.duo *,.note,.garden span,.story-card h3{animation:none!important}.fly{display:none}}
+html,body{overflow-x:clip}
