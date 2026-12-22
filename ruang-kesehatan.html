@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b36">
+  <meta name="description" content="Ruang kecil penuh cinta untuk mengingatkan Dede merawat kesehatan, satu kebiasaan baik setiap hari.">
+  <title>Ruang Kecil untuk Dede ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#101b36;--navy2:#19294b;--red:#b8324a;--red2:#e36b79;--pink:#f7dce1;--cream:#fff9f3;--paper:#fffdfb;--gold:#e9bd77;--muted:#aeb8cb;--ink:#263149;--line:#eadfe0;--sage:#dcebe4;--shadow:0 22px 60px #09112635;--sans:'DM Sans',sans-serif;--serif:'Playfair Display',serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.7;overflow-x:hidden}
+    a{color:inherit}button{font:inherit}.progress{position:fixed;z-index:20;inset:0 auto auto 0;height:4px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));}
+    .topbar{position:sticky;top:0;z-index:15;background:#101b36eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff16;color:white}
+    .nav{max-width:1120px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{font-family:var(--serif);font-size:1.1rem;color:var(--pink);text-decoration:none;white-space:nowrap}.navlinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:.82rem;text-decoration:none;color:#dce3f1;padding:8px 12px;border-radius:30px}.navlinks a:hover,.navlinks a.current{background:#ffffff18;color:white}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#4a2444 0,transparent 32%),linear-gradient(145deg,#101b36,#1b294b 62%,#451e35);color:white;padding:88px 22px 96px;text-align:center;min-height:590px;display:grid;place-items:center}
+    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #f7dce126;border-radius:50%;width:360px;height:360px;pointer-events:none}.hero:before{left:-190px;top:60px}.hero:after{right:-180px;bottom:-210px;width:480px;height:480px}
+    .hero-inner{max-width:760px;position:relative;z-index:1}.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid #f7dce14d;background:#ffffff0c;border-radius:40px;padding:7px 15px;color:#f5cbd2;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}.hero h1{font:600 clamp(2.7rem,7vw,5.5rem)/1.12 var(--serif);margin:25px 0 18px}.hero h1 em{color:#f2bdc7}.hero p{color:#d4dbea;max-width:610px;margin:0 auto 28px;font-size:1.05rem}.heartline{font-size:1.5rem;letter-spacing:.5rem;color:var(--red2);margin:18px 0}
+    .scrollhint{font-size:.78rem;color:#aeb8cb;letter-spacing:.12em;text-transform:uppercase}.floating{position:absolute;opacity:.75;animation:float 5s ease-in-out infinite}.f1{left:13%;top:24%;font-size:2rem}.f2{right:15%;top:30%;font-size:1.6rem;animation-delay:1s}.f3{right:20%;bottom:18%;font-size:1.3rem;animation-delay:2s}.f4{left:20%;bottom:20%;font-size:1.5rem;animation-delay:.6s}
+    @keyframes float{50%{transform:translateY(-13px) rotate(8deg)}}.wrap{max-width:1050px;margin:auto;padding:0 22px}.intro{max-width:780px;margin:-42px auto 60px;position:relative;z-index:2;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:32px 38px;box-shadow:var(--shadow);text-align:center}.intro .stamp{font-size:2rem}.intro h2{font:600 1.7rem var(--serif);color:var(--navy);margin:8px 0 12px}.intro p{color:#667087;margin:0}
+    section.story{padding:42px 0 68px}.chapter{display:grid;grid-template-columns:.72fr 1.28fr;gap:35px;align-items:start}.chapter.reverse{grid-template-columns:1.28fr .72fr}.chapter.reverse .chapter-side{order:2}.chapter-side{position:sticky;top:100px}.chapter-no{color:var(--red);font-size:.75rem;font-weight:800;letter-spacing:.15em}.chapter-side h2{font:600 clamp(2rem,4vw,3.15rem)/1.18 var(--serif);color:var(--navy);margin:12px 0}.chapter-side p{color:#69748a;font-size:.94rem}.side-doodle{font-size:3rem;display:inline-block;margin-top:10px;filter:drop-shadow(0 7px 10px #b8324a22)}
+    .story-card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:0 12px 36px #17213a0c;margin-bottom:17px;position:relative;overflow:hidden}.story-card:after{content:"♡";position:absolute;right:18px;top:4px;color:#b8324a12;font:4rem var(--serif)}.story-card h3{font:600 1.35rem var(--serif);color:var(--navy);margin:0 0 12px}.story-card p{color:#58647a;margin:0 0 12px}.story-card p:last-child{margin-bottom:0}.fact{border-left:4px solid var(--red);background:#fff0f1;padding:15px 18px;border-radius:0 14px 14px 0;margin-top:16px;color:#4c3340;font-size:.92rem}.fact strong{color:#9c2940}.fact a,.source-link{color:#9c2940;font-weight:700;text-decoration-thickness:1px;text-underline-offset:3px}.softfact{border-left-color:#c49a54;background:#fff7e9}.softfact strong{color:#805b20}
+    .pillrow{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.pill{font-size:.78rem;font-weight:700;background:#f7e9eb;color:#963449;border-radius:30px;padding:7px 12px}.pill.blue{background:#e8edf7;color:#344a76}.pill.green{background:#e8f1ec;color:#416b58}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mini{border-radius:18px;padding:18px;background:#f8eef0}.mini.blue{background:#edf1f8}.mini.green{background:#edf4ef}.mini.gold{background:#fbf3e6}.mini b{display:block;color:var(--navy);margin-bottom:5px}.mini p{font-size:.88rem;margin:0;color:#69748a}
+    .myth{display:grid;grid-template-columns:50px 1fr;gap:13px;align-items:start;padding:14px 0;border-bottom:1px dashed var(--line)}.myth:last-child{border:0}.myth .emoji{font-size:1.5rem}.myth b{color:var(--navy)}.myth p{font-size:.9rem;margin:3px 0 0}
+    .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.timebox{background:var(--navy);color:white;border-radius:18px;padding:19px}.timebox b{font:600 1.4rem var(--serif);color:#f3c2cb}.timebox p{font-size:.84rem;color:#d4dbea;margin:7px 0 0}
+    .checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;gap:11px;align-items:flex-start;background:#f5f7fa;border-radius:14px;padding:13px}.check input{accent-color:var(--red);width:18px;height:18px;margin-top:3px;flex:none}.check span{font-size:.9rem;color:#536078}
+    .closing{background:linear-gradient(145deg,#101b36,#392039);color:white;border-radius:30px;padding:48px 36px;text-align:center;position:relative;overflow:hidden;margin:35px 0 65px}.closing:before{content:"♡";position:absolute;font:12rem var(--serif);color:#ffffff09;left:4%;top:-45px}.closing h2{font:600 clamp(2rem,4vw,3.4rem)/1.2 var(--serif);margin:0 0 16px}.closing h2 em{color:#f3bdc8}.closing p{max-width:690px;margin:0 auto;color:#d9deea}.sign{font:italic 1.3rem var(--serif);color:#f3bdc8;margin-top:24px}
+    .sources{background:#f0edf0;border-radius:22px;padding:25px;margin:25px 0 70px}.sources h3{font:600 1.2rem var(--serif);color:var(--navy)}.sources p{font-size:.85rem;color:#687187;margin:7px 0}.sources a{color:#963449;overflow-wrap:anywhere}
+    footer{background:var(--navy);color:#aeb8cb;text-align:center;padding:30px 20px;font-size:.82rem}footer strong{color:#f3bdc8}
+    .backtop{position:fixed;right:18px;bottom:18px;z-index:12;background:var(--red);color:white;border:0;border-radius:50%;width:46px;height:46px;box-shadow:0 8px 24px #101b3640;cursor:pointer;font-size:1.2rem}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.show{opacity:1;transform:none}
+    @media(max-width:760px){.nav{align-items:flex-start}.navlinks{justify-content:flex-end}.navlinks a{font-size:.74rem;padding:7px 9px}.brand{font-size:1rem;padding-top:5px}.hero{min-height:560px;padding:75px 20px}.f1{left:5%}.f2{right:5%}.intro{padding:26px 22px;margin-left:18px;margin-right:18px}.chapter,.chapter.reverse{grid-template-columns:1fr;gap:18px}.chapter.reverse .chapter-side{order:0}.chapter-side{position:static}.side-doodle{font-size:2.2rem}.story-card{padding:23px 21px}.two{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr}.timebox{display:grid;grid-template-columns:90px 1fr;align-items:center}.timebox p{margin:0}.closing{padding:38px 22px}}
+    @media(max-width:430px){.nav{padding:10px 12px}.brand{font-size:.9rem}.navlinks{gap:2px}.navlinks a{font-size:.68rem;padding:7px}.hero h1{font-size:2.75rem}.hero p{font-size:.95rem}.two,.checklist{grid-template-columns:1fr}.story-card{padding:21px 18px}.intro h2{font-size:1.45rem}.wrap{padding:0 16px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="topbar"><nav class="nav">
+    <a class="brand" href="index.html">♡ A little space for you</a>
+    <div class="navlinks"><a href="index.html">🌙 Lebaran</a><a class="current" href="ruang-kesehatan.html">💌 Ruang Dede</a></div>
+  </nav></header>
+
+  <header class="hero">
+    <span class="floating f1">♡</span><span class="floating f2">✦</span><span class="floating f3">🌷</span><span class="floating f4">♥</span>
+    <div class="hero-inner">
+      <div class="eyebrow">A gentle reminder, made with love ♡</div>
+      <div class="heartline">♡ · ✦ · ♡</div>
+      <h1>Untuk Dede,<br><em>yang ingin Abang jaga</em></h1>
+      <p>Ini bukan daftar larangan, apalagi aturan untuk membuat Dede takut. Ini cuma ruang kecil berisi cerita, pengetahuan, dan pengingat supaya Dede punya lebih banyak hari yang sehat dan bahagia.</p>
+      <div class="scrollhint">pelan-pelan, baca sambil santai ↓</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro reveal">
+      <div class="stamp">💌</div>
+      <h2>Hai, Dede. Boleh Abang cerita sebentar?</h2>
+      <p>Abang ingin Dede tetap bisa menikmati makanan kesukaan, menjalani hari dengan nyaman, mengejar mimpi, dan tumbuh menua dengan sehat. Jadi, kita belajar menjaga tubuh tanpa harus memusuhi makanan, ya.</p>
+    </div>
+
+    <section class="story">
+      <div class="chapter">
+        <aside class="chapter-side"><div class="chapter-no">01 — THE LITTLE THINGS</div><h2>Sayang tubuh dimulai dari hal kecil.</h2><p>Bukan harus langsung sempurna. Cukup mulai dari pilihan yang lebih baik, sedikit demi sedikit.</p><span class="side-doodle">🍓 🥑</span></aside>
+        <div>
+          <article class="story-card reveal">
+            <h3>🥗 Tubuh Dede butuh teman, bukan musuh.</h3>
+            <p>Coba isi hari dengan makanan yang beragam: nasi atau sumber karbohidrat lain, lauk berprotein, sayur, buah, dan air putih. Tidak harus mahal atau mengikuti menu yang rumit.</p>
+            <div class="fact"><strong>Kenapa ini penting?</strong> WHO menjelaskan pola makan sehat bertumpu pada kecukupan, keseimbangan, moderasi, dan variasi. Untuk orang berusia di atas 10 tahun, WHO menganjurkan setidaknya <strong>400 gram buah dan sayur</strong> serta <strong>25 gram serat alami</strong> per hari. Serat membantu kesehatan pencernaan dan pola makan berkualitas. <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">Baca WHO (2026) ↗</a></div>
+          </article>
+          <article class="story-card reveal">
+            <h3>🧋 Minuman manis boleh dinikmati, tapi jangan jadi teman setiap saat.</h3>
+            <p>Es kopi susu, teh manis, boba, soda, atau minuman kemasan bukan berarti haram untuk Dede. Yang perlu dijaga adalah seberapa sering dan seberapa banyak gula bebas yang masuk.</p>
+            <div class="fact"><strong>Catatan dari WHO:</strong> gula bebas sebaiknya kurang dari <strong>10% total energi harian</strong>—sekitar 50 gram atau 12 sendok teh untuk pola makan 2.000 kkal. Menguranginya hingga di bawah 5% dapat memberi manfaat tambahan. Terlalu banyak gula bebas meningkatkan risiko gigi berlubang dan kelebihan berat badan. Jadi, bukan tidak boleh minum manis; cukup jangan menjadikannya minuman utama setiap hari. <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO — Healthy Diet ↗</a></div>
+          </article>
+          <article class="story-card reveal">
+            <h3>🍟 Makanan asin dan olahan juga perlu punya batas.</h3>
+            <p>Keripik, mi instan, makanan cepat saji, sosis, dan makanan kaleng praktis sesekali. Namun, jangan sampai terlalu sering menggantikan makanan rumahan yang lebih beragam.</p>
+            <div class="fact softfact"><strong>Kenapa dibatasi?</strong> Asupan natrium/garam berlebihan dapat meningkatkan tekanan darah dan risiko penyakit jantung serta stroke. WHO menganjurkan orang dewasa mengonsumsi kurang dari <strong>2.000 mg natrium (setara kurang dari 5 gram garam) per hari</strong>. Daging olahan juga sebaiknya tidak menjadi lauk harian. <a href="https://www.who.int/news-room/fact-sheets/detail/sodium-reduction" target="_blank" rel="noopener">WHO — Sodium Reduction ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="chapter reverse">
+        <aside class="chapter-side"><div class="chapter-no">02 — LISTEN TO YOUR TUMMY</div><h2>Kalau perut Dede sedang sensitif…</h2><p>Setiap perut punya cerita dan pemicu yang bisa berbeda. Kita cari polanya, bukan asal melarang.</p><span class="side-doodle">🫶🏻 🍵</span></aside>
+        <div>
+          <article class="story-card reveal">
+            <h3>🍜 Tidak semua makanan pedas harus dihindari selamanya.</h3>
+            <p>Kalau sambal, kopi, cokelat, makanan berlemak, atau makanan asam membuat perut terasa tidak nyaman, Dede bisa mengurangi dulu dan melihat respons tubuh. Tapi kalau ternyata tidak memicu keluhan, tidak ada alasan untuk melarangnya secara mutlak.</p>
+            <div class="fact"><strong>Yang perlu Dede tahu:</strong> pada GERD, pemicu makanan berbeda pada setiap orang. NIDDK menyebut makanan tertentu dapat memperburuk gejala pada sebagian orang, sehingga mengenali pemicu pribadi lebih masuk akal daripada membuat daftar pantangan universal. Jika refluks muncul malam hari, memberi jarak sekitar 3 jam antara makan dan berbaring dapat membantu. <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition" target="_blank" rel="noopener">NIDDK — GERD ↗</a></div>
+          </article>
+          <article class="story-card reveal">
+            <h3>⏰ Jangan tunggu terlalu lapar, dan jangan paksa perut terlalu penuh.</h3>
+            <p>Coba makan dengan porsi yang nyaman dan ritme yang teratur. Makan perlahan, cukup minum, dan perhatikan apakah berbaring setelah makan membuat keluhan datang lagi.</p>
+            <div class="fact softfact"><strong>Ingat, Dede:</strong> istilah “maag” bisa merujuk pada keluhan yang berbeda—misalnya dispepsia, gastritis, tukak lambung, atau refluks. Penyebab dan penanganannya tidak selalu sama. Jadi, jangan menyimpulkan sendiri hanya dari rasa perih atau kembung.</div>
+          </article>
+          <div class="story-card reveal">
+            <h3>🚩 Ada tanda yang jangan ditahan sendiri.</h3>
+            <p>Muntah darah, BAB hitam seperti aspal, sulit menelan, muntah terus-menerus, atau nyeri perut hebat perlu pertolongan medis. Dan jangan asal minum obat antinyeri seperti ibuprofen atau aspirin jika punya masalah lambung—tanyakan dulu apakah aman.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="chapter">
+        <aside class="chapter-side"><div class="chapter-no">03 — PERIODS ARE NORMAL</div><h2>Saat tamu bulanan datang… 🌷</h2><p>Haid bukan sesuatu yang kotor atau memalukan. Dede tetap boleh beraktivitas dan makan dengan nyaman.</p><span class="side-doodle">🩷 🌙</span></aside>
+        <div>
+          <article class="story-card reveal">
+            <h3>🧊 Air dingin, makanan asam, dan pedas bukan larangan wajib.</h3>
+            <p>Dede tetap boleh minum es, makan buah asam, atau menikmati makanan pedas saat haid. Tidak ada bukti kuat bahwa air dingin menghentikan darah haid atau membuat darah membeku di rahim.</p>
+            <div class="fact"><strong>Tapi tetap dengarkan tubuh:</strong> makanan pedas bisa memperburuk diare atau rasa tidak nyaman pada sebagian orang. Kafein dapat mengganggu tidur atau membuat sebagian orang lebih gelisah. Jadi, bukan dilarang karena sedang haid—cukup kurangi kalau memang membuat Dede tidak nyaman.</div>
+          </article>
+          <article class="story-card reveal">
+            <h3>🍊 Saat haid, jangan lupa bantu tubuh mengganti zat besi.</h3>
+            <p>Masukkan sumber zat besi seperti daging, ikan, telur, tempe, tahu, kacang-kacangan, atau sayuran hijau. Buah kaya vitamin C seperti jambu dan jeruk bisa menjadi teman makan sumber zat besi nabati.</p>
+            <div class="fact softfact"><strong>Mengapa penting?</strong> WHO menyebut perdarahan menstruasi yang banyak dapat menyebabkan kekurangan zat besi dan anemia. Anemia bisa membuat seseorang mudah lelah, lemas, pusing, atau sulit berkonsentrasi. Jadi, makanan kaya zat besi membantu menjaga kecukupan nutrisi—terutama bila darah haid cenderung banyak. <a href="https://www.who.int/news-room/fact-sheets/detail/menstrual-health" target="_blank" rel="noopener">WHO — Menstrual Health (2026) ↗</a></div>
+          </article>
+          <article class="story-card reveal">
+            <h3>📅 Siklus haid Dede punya pola yang layak dikenal.</h3>
+            <p>Coba catat hari pertama haid, berapa lama berlangsung, seberapa banyak darah keluar, dan apakah nyerinya mengganggu aktivitas. Catatan sederhana di kalender HP juga cukup.</p>
+            <div class="fact"><strong>Data sebagai pegangan:</strong> WHO menjelaskan siklus menstruasi rata-rata berada pada kisaran 21–35 hari. Jika haid sering sangat tidak teratur, berlangsung lebih dari 7 hari, ada perdarahan di luar jadwal, atau nyeri sampai mengganggu kegiatan, sebaiknya dibicarakan dengan tenaga kesehatan. Siklus tidak teratur tidak otomatis berarti PCOS—ada banyak kemungkinan penyebab. <a href="https://www.nhs.uk/symptoms/irregular-periods/" target="_blank" rel="noopener">NHS — Irregular Periods ↗</a></div>
+          </article>
+          <div class="two">
+            <div class="mini"><b>💗 Boleh dilakukan</b><p>Kompres hangat, istirahat cukup, gerak ringan sesuai kemampuan, dan makan teratur.</p></div>
+            <div class="mini blue"><b>🫧 Tidak perlu dipaksakan</b><p>Menahan nyeri hebat, memaksakan olahraga berat, atau menganggap perdarahan berlebihan sebagai hal biasa.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="chapter reverse">
+        <aside class="chapter-side"><div class="chapter-no">04 — LITTLE BODY SIGNALS</div><h2>Tubuh sering memberi tanda. Yuk, belajar mendengarnya.</h2><p>Bukan untuk membuat Dede khawatir, tetapi agar Dede tahu kapan perlu lebih perhatian.</p><span class="side-doodle">🩹 💐</span></aside>
+        <div>
+          <article class="story-card reveal">
+            <h3>🌼 Beberapa kondisi yang baik untuk Dede kenali.</h3>
+            <div class="myth"><div class="emoji">🩸</div><div><b>Anemia / kekurangan zat besi</b><p>Bisa berkaitan dengan asupan zat besi yang kurang atau kehilangan darah. Kenali lelah berlebihan, pucat, pusing, dan berdebar.</p></div></div>
+            <div class="myth"><div class="emoji">🌸</div><div><b>PCOS</b><p>Dapat berkaitan dengan siklus haid tidak teratur, jerawat, atau pertumbuhan rambut berlebih. Diagnosis tidak bisa ditentukan dari satu gejala.</p></div></div>
+            <div class="myth"><div class="emoji">🌺</div><div><b>Endometriosis</b><p>Perlu dikenali bila nyeri haid sangat berat, nyeri panggul menetap, atau nyeri saat BAB/berhubungan.</p></div></div>
+            <div class="myth"><div class="emoji">🎗️</div><div><b>HPV dan kanker serviks</b><p>Vaksinasi HPV dan skrining serviks sesuai pedoman usia adalah bagian penting dari pencegahan.</p></div></div>
+          </article>
+          <article class="story-card reveal">
+            <h3>🩹 Kalau mimisan, Dede jangan panik dulu.</h3>
+            <p>Duduk tegak, condongkan badan sedikit ke depan, lalu tekan bagian lunak hidung selama 10–15 menit tanpa dilepas untuk mengecek. Bernapas lewat mulut. Jangan mendongakkan kepala.</p>
+            <div class="fact"><strong>Kapan perlu bantuan?</strong> Jika mimisan tidak berhenti setelah ditekan, darah sangat banyak, terjadi setelah benturan kepala, atau Dede merasa lemas/pusing, segera cari pertolongan. Kalau mimisan sering berulang, catat frekuensinya dan ceritakan saat konsultasi. <a href="https://www.nhs.uk/conditions/nosebleed/" target="_blank" rel="noopener">NHS — Nosebleed ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="chapter">
+        <aside class="chapter-side"><div class="chapter-no">05 — A FUTURE FULL OF DAYS</div><h2>Untuk Dede hari ini, dan Dede di masa depan.</h2><p>Usia 20-an adalah waktu yang baik untuk membangun kebiasaan. Tidak perlu terburu-buru; yang penting konsisten.</p><span class="side-doodle">🌷 🕊️</span></aside>
+        <div>
+          <article class="story-card reveal">
+            <h3>🌱 Kebiasaan yang ingin Abang titipkan.</h3>
+            <div class="timeline">
+              <div class="timebox"><b>Hari ini</b><p>Makan beragam, cukup minum, tidur cukup, dan bergerak.</p></div>
+              <div class="timebox"><b>Usia 25–30</b><p>Jaga kebiasaan, kenali siklus, dan rawat kesehatan reproduksi.</p></div>
+              <div class="timebox"><b>Seterusnya</b><p>Skrining sesuai usia dan risiko, jaga tulang, jantung, dan kesehatan mental.</p></div>
+            </div>
+          </article>
+          <article class="story-card reveal">
+            <h3>🤍 Kalau suatu hari Dede ingin merencanakan kehamilan…</h3>
+            <p>Persiapan sehat bisa dimulai sebelum hamil: meninjau kondisi kesehatan, vaksinasi, obat dan suplemen yang digunakan, serta membangun pola hidup yang baik. Menikah tidak berarti harus langsung punya anak—semua mengikuti kesiapan dan keputusan Dede.</p>
+            <div class="fact softfact"><strong>Satu informasi yang berguna:</strong> CDC merekomendasikan 400 mikrogram asam folat setiap hari bagi perempuan yang dapat hamil, dimulai setidaknya 1 bulan sebelum kehamilan dan dilanjutkan pada awal kehamilan untuk membantu mencegah cacat tabung saraf pada janin. Kondisi tertentu dapat membutuhkan dosis berbeda atas arahan tenaga kesehatan. <a href="https://www.cdc.gov/folic-acid/about/index.html" target="_blank" rel="noopener">CDC — Folic Acid ↗</a></div>
+          </article>
+          <article class="story-card reveal">
+            <h3>🏃‍♀️ Tubuh juga butuh bergerak dan beristirahat.</h3>
+            <p>Jalan kaki, bersepeda, menari, atau olahraga yang Dede suka bisa jadi awal yang menyenangkan. WHO menganjurkan orang dewasa melakukan 150–300 menit aktivitas aerobik intensitas sedang per minggu, ditambah latihan penguatan otot setidaknya 2 hari. Mulai perlahan juga tidak apa-apa. <a class="source-link" href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">WHO — Physical Activity ↗</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="chapter reverse">
+        <aside class="chapter-side"><div class="chapter-no">06 — A SOFT PROMISE</div><h2>Janji kecil untuk diri sendiri.</h2><p>Dede tidak harus mengubah semuanya sekaligus. Pilih satu kebiasaan, lalu rawat sampai menjadi bagian dari hari-hari Dede.</p><span class="side-doodle">🧸 💌</span></aside>
+        <div class="story-card reveal">
+          <h3>☑️ Checklist kecil Dede</h3>
+          <p>Centang kalau sudah dilakukan. Tidak ada nilai, tidak ada hukuman kalau terlewat. Besok bisa mulai lagi.</p>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"><span>Hari ini sudah makan dengan cukup dan beragam.</span></label>
+            <label class="check"><input type="checkbox"><span>Sudah minum air putih sesuai kebutuhan.</span></label>
+            <label class="check"><input type="checkbox"><span>Sudah bergerak atau berjalan sebentar.</span></label>
+            <label class="check"><input type="checkbox"><span>Memberi tubuh waktu untuk istirahat.</span></label>
+            <label class="check"><input type="checkbox"><span>Mencatat siklus haid dan perubahan tubuh.</span></label>
+            <label class="check"><input type="checkbox"><span>Mengurangi kebiasaan yang terbukti memicu keluhan.</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="closing reveal">
+      <div class="heartline">♡ · ✦ · ♡</div>
+      <h2>Dede, sehatlah bukan karena takut sakit,<br><em>tapi karena hidup Dede begitu berharga.</em></h2>
+      <p>Abang tidak berharap Dede menjadi seseorang yang selalu makan sempurna atau tidak pernah sakit. Abang cuma ingin Dede lebih mengenal tubuhnya, lebih lembut pada dirinya sendiri, dan punya banyak kesempatan untuk menikmati hidup—hari ini, esok, dan tahun-tahun yang akan datang.</p>
+      <div class="sign">Dengan sayang, Abang ♡</div>
+    </div>
+
+    <aside class="sources">
+      <h3>📚 Catatan kecil dari sumber kesehatan</h3>
+      <p>Informasi di halaman ini diringkas dari panduan lembaga kesehatan. Angka dan rekomendasi adalah acuan umum, bukan diagnosis atau aturan yang sama untuk semua orang.</p>
+      <p>• <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO — Healthy Diet (2026)</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/menstrual-health" target="_blank" rel="noopener">WHO — Menstrual Health (2026)</a></p>
+      <p>• <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-adults/eating-diet-nutrition" target="_blank" rel="noopener">NIDDK — GERD, Eating, Diet & Nutrition</a> · <a href="https://www.nhs.uk/symptoms/irregular-periods/" target="_blank" rel="noopener">NHS — Irregular Periods</a></p>
+      <p>• <a href="https://www.nhs.uk/conditions/nosebleed/" target="_blank" rel="noopener">NHS — Nosebleed</a> · <a href="https://www.cdc.gov/folic-acid/about/index.html" target="_blank" rel="noopener">CDC — About Folic Acid</a></p>
+      <p>• <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">WHO — Physical Activity</a> · <a href="https://www.who.int/news-room/fact-sheets/detail/sodium-reduction" target="_blank" rel="noopener">WHO — Sodium Reduction</a></p>
+      <p><strong>Pengingat:</strong> halaman ini dibuat untuk edukasi dan dukungan, bukan pengganti pemeriksaan atau saran tenaga kesehatan. Bila ada gejala berat atau mengkhawatirkan, jangan menunda mencari bantuan.</p>
+    </aside>
+  </main>
+  <footer>Dibuat dengan sepenuh hati · Untuk <strong>Dede</strong> · Semoga selalu sehat dan bahagia ♡</footer>
+  <button class="backtop" id="backtop" aria-label="Kembali ke atas">↑</button>
+  <script>
+    const progress=document.getElementById('progress');
+    const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
+    addEventListener('scroll',update,{passive:true});update();
+    const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.08});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    document.getElementById('backtop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>
