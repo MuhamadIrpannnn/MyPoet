@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#101b36" />
   <meta name="description" content="Little Things — ruang kecil berisi kenangan, cerita, dan catatan hangat untuk Dede." />
   <title>Little Things — Private Space</title>
@@ -31,6 +31,7 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       min-height: 100svh;
       background:
         radial-gradient(ellipse at 14% 14%, #27385b 0, transparent 36%),
@@ -50,6 +51,10 @@
     /* ── Background decorations ── */
     .stars {
       position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
@@ -93,6 +98,10 @@
     /* Sparkle burst on unlock */
     .burst-layer {
       position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       inset: 0;
       pointer-events: none;
       z-index: 20;
@@ -125,11 +134,12 @@
       z-index: 1;
       width: min(980px, calc(100% - 32px));
       margin: auto;
+      min-height: 100vh;
       min-height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 36px 0;
+      padding: calc(36px + env(safe-area-inset-top)) 0 calc(36px + env(safe-area-inset-bottom));
     }
 
     .panel {
@@ -423,6 +433,7 @@
       position: absolute;
       width: 1px;
       height: 1px;
+      font-size: 16px;
       opacity: 0;
       pointer-events: none;
     }
@@ -450,6 +461,8 @@
       justify-content: center;
       transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
       user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     .key:hover {
