@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Nostalgia — Cerita yang Tersimpan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:   #0F1F3D;
+      --navy2:  #1a2f52;
+      --red:    #C0392B;
+      --red2:   #e74c3c;
+      --brown:  #8B5E3C;
+      --brown2: #a97044;
+      --gold:   #F4C430;
+      --cream:  #FFF8EE;
+      --soft:   #c4b8a8;
+      --white:  #FFFFFF;
+      --ff:     'Plus Jakarta Sans', sans-serif;
+      --fd:     'Instrument Serif', serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff);
+      background: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Bintang background ── */
+    .stars {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: var(--min, 0.1); transform: scale(1); }
+      to   { opacity: var(--max, 0.8); transform: scale(1.3); }
+    }
+
+    /* ── Splash ── */
+    .splash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #0a1628 0%, #1a0f2e 50%, #2d0f0f 100%);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .splash.hide { opacity: 0; transform: scale(1.06); pointer-events: none; }
+
+    .splash-inner {
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      padding: 40px 32px;
+    }
+    .splash-moon {
+      font-size: 5rem;
+      animation: moonFloat 2s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 20px rgba(244,196,48,0.5));
+    }
+    @keyframes moonFloat {
+      from { transform: translateY(0) rotate(-5deg); }
+      to   { transform: translateY(-16px) rotate(5deg); }
+    }
+    .splash-title {
+      font-family: var(--fd); font-style: italic;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--gold); line-height: 1.2;
+    }
+    .splash-sub {
+      font-size: 0.95rem; color: var(--soft); font-weight: 500;
+    }
+    .splash-btn {
+      margin-top: 8px; padding: 14px 36px;
+      border-radius: 50px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #e8a820);
+      color: var(--navy); font-family: var(--ff);
+      font-size: 0.95rem; font-weight: 800;
+      box-shadow: 0 8px 28px rgba(244,196,48,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.02em;
+    }
+    .splash-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(244,196,48,0.45); }
+
+    .splash-dots { display: flex; gap: 8px; }
+    .sdot {
+      width: 8px; height: 8px; border-radius: 50%;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+    .sdot:nth-child(1) { background: var(--red);   }
+    .sdot:nth-child(2) { background: var(--gold);  animation-delay: 0.2s; }
+    .sdot:nth-child(3) { background: var(--brown2); animation-delay: 0.4s; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    /* ── Progress Bar ── */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--brown2));
+      z-index: 999; transition: width 0.1s;
+    }
+
+    /* ── Navbar ── */
+    .floatnav {
+      position: fixed; bottom: 20px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 997; opacity: 0; pointer-events: none;
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(15,31,61,0.92);
+      backdrop-filter: blur(20px);
+      border-radius: 24px; padding: 10px 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(244,196,48,0.15);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .floatnav.visible { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .floatnav a {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 9px 18px; border-radius: 16px; text-decoration: none;
+      font-size: 0.7rem; font-weight: 800; color: var(--soft);
+      transition: all 0.2s; white-space: nowrap;
+    }
+    .floatnav a .nav-icon { font-size: 1.3rem; line-height: 1; }
+    .floatnav a:hover { background: rgba(244,196,48,0.1); color: var(--gold); transform: translateY(-2px); }
+    .floatnav a.active { background: linear-gradient(135deg, var(--red), var(--brown)); color: white; }
+    .nav-divider { width: 1px; height: 32px; background: rgba(255,255,255,0.08); margin: 0 2px; }
+    .floatnav a.nav-ruang {
+      background: rgba(192,57,43,0.15); color: var(--red2);
+      border: 1px solid rgba(192,57,43,0.2);
+    }
+    .floatnav a.nav-ruang:hover { background: var(--red); color: white; }
+
+    /* ── Layout ── */
+    main { position: relative; z-index: 1; padding-bottom: 100px; }
+
+    /* ════════════════════
+       SECTION 1 — HERO
+       ════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 24px 60px;
+      position: relative;
+    }
+
+    .hero-inner { max-width: 680px; margin: 0 auto; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(244,196,48,0.12);
+      border: 1px solid rgba(244,196,48,0.25);
+      border-radius: 50px; padding: 6px 18px;
+      font-size: 0.78rem; font-weight: 700; color: var(--gold);
+      margin-bottom: 28px; letter-spacing: 0.04em;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-moon-deco {
+      font-size: 4.5rem; margin-bottom: 20px; display: block;
+      filter: drop-shadow(0 0 24px rgba(244,196,48,0.4));
+      animation: fadeUp 0.6s 0.05s ease both, moonFloat 4s ease-in-out infinite alternate;
+    }
+
+    .hero-title {
+      font-family: var(--fd); font-style: italic;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.15; margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--cream) 30%, var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem; color: var(--soft); font-weight: 500;
+      margin-bottom: 36px; line-height: 1.6;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    /* Ornamen garis ── */
+    .hero-ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; margin-bottom: 36px;
+      animation: fadeUp 0.6s 0.25s ease both;
+    }
+    .orn-line {
+      height: 1px; width: 60px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .orn-line.right { background: linear-gradient(90deg, var(--gold), transparent); }
+    .orn-diamond { color: var(--gold); font-size: 0.8rem; }
+
+    /* ════════════════════
+       SECTION 2 — PESAN
+       ════════════════════ */
+    #pesan {
+      max-width: 720px; margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .pesan-card {
+      background: linear-gradient(160deg, rgba(26,47,82,0.8), rgba(45,15,15,0.6));
+      border: 1px solid rgba(244,196,48,0.12);
+      border-radius: 32px; padding: 44px 40px;
+      position: relative; overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    @media (max-width: 480px) { .pesan-card { padding: 32px 24px; } }
+
+    /* Decorative corner */
+    .pesan-card::before {
+      content: '✦';
+      position: absolute; top: 20px; right: 24px;
+      font-size: 1.5rem; color: rgba(244,196,48,0.15);
+    }
+    .pesan-card::after {
+      content: '';
+      position: absolute; bottom: -40px; left: -40px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,57,43,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .pesan-from {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--brown2);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+    }
+    .pesan-from::before {
+      content: ''; display: block;
+      width: 20px; height: 1px; background: var(--brown2);
+    }
+
+    .pesan-main {
+      font-family: var(--fd); font-style: italic;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      line-height: 1.5; color: var(--cream);
+      margin-bottom: 28px;
+    }
+    .pesan-main .highlight {
+      color: var(--gold);
+      -webkit-text-fill-color: var(--gold);
+    }
+
+    .pesan-divider {
+      height: 1px; margin: 28px 0;
+      background: linear-gradient(90deg, transparent, rgba(244,196,48,0.2), transparent);
+    }
+
+    .pesan-body {
+      font-size: 0.95rem; line-height: 1.85;
+      color: rgba(255,248,238,0.75); font-weight: 500;
+    }
+    .pesan-body p { margin-bottom: 16px; }
+    .pesan-body p:last-child { margin-bottom: 0; }
+    .pesan-body strong { color: var(--cream); font-weight: 700; }
+    .pesan-body em { font-style: italic; color: var(--gold); }
+
+    .pesan-sign {
+      margin-top: 32px;
+      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+    }
+    .pesan-sign-line {
+      height: 1px; flex: 1; max-width: 80px;
+      background: linear-gradient(90deg, transparent, rgba(244,196,48,0.3));
+    }
+    .pesan-sign-name {
+      font-family: var(--fd); font-style: italic;
+      font-size: 1.1rem; color: var(--gold);
+    }
+
+    /* ════════════════════
+       SECTION 3 — KETUPAT DECO
+       ════════════════════ */
+    .deco-section {
+      display: flex; justify-content: center; align-items: center;
+      gap: 20px; padding: 0 24px 60px;
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+    .deco-item {
+      text-align: center;
+      background: rgba(26,47,82,0.5);
+      border: 1px solid rgba(244,196,48,0.1);
+      border-radius: 20px; padding: 20px 24px;
+      flex: 1; max-width: 160px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .deco-item:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+    .deco-item .deco-emoji { font-size: 2.2rem; margin-bottom: 8px; display: block; }
+    .deco-item .deco-text { font-size: 0.75rem; color: var(--soft); font-weight: 600; }
+
+    /* ════════════════════
+       FOOTER
+       ════════════════════ */
+    footer {
+      text-align: center; padding: 32px 24px;
+      font-size: 0.8rem; color: rgba(196,184,168,0.4);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      position: relative; z-index: 1;
+    }
+
+    /* ── Reveal animation ── */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Splash -->
+  <div class="splash" id="splash">
+    <div class="splash-inner">
+      <div class="splash-dots">
+        <div class="sdot"></div>
+        <div class="sdot"></div>
+        <div class="sdot"></div>
+      </div>
+      <div class="splash-moon">🌙</div>
+      <h2 class="splash-title">Ruang Nostalgia<br>for Dede</h2>
+      <p class="splash-sub">. . . . . . . .</p>
+      <button class="splash-btn" id="splashBtn">Openn🌙</button>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="assets/images/iniabadi.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Navbar -->
+  <nav class="floatnav" id="floatnav">
+    <a href="index.html">
+      <span class="nav-icon">⌂</span>Beranda
+    </a>
+    <div class="nav-divider"></div>
+    <a href="ruang-comingsoon.html" class="nav-ruang">
+      <span class="nav-icon">💌</span>Ruang Kamu
+    </a>
+    <a href="ruang-kesehatan.html" class="nav-ruang">
+      <span class="nav-icon">🌷</span>Surat untuk Dede
+    </a>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-inner">
+        <div class="hero-tag">✦ A MEMORY THAT STAYS ✦</div>
+        <span class="hero-moon-deco">🌙</span>
+        <h1 class="hero-title">Ruang Nostalgia<br></h1>
+        <p class="hero-subtitle">
+          Beberapa cerita mungkin sudah lewat,<br>tapi tetap punya tempat untuk dikenang.
+        </p>
+        <div class="hero-ornament">
+          <div class="orn-line"></div>
+          <span class="orn-diamond">✦</span>
+          <div class="orn-line right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESAN -->
+    <section id="pesan">
+      <div class="pesan-card reveal">
+        <div class="pesan-from">A LITTLE NOTE FROM ABAM</div>
+
+        <div class="pesan-main">
+          "Untuk Dede dan semua cerita kecil yang pernah ada —<br>
+          <span class="highlight">semoga tahun ini lebih baik</span><br>
+          dari sebelumnya."
+        </div>
+
+        <div class="pesan-divider"></div>
+
+        <div class="pesan-body">
+          <p>
+            Jujur, nulis ini agak bingung mau nulis apaa hehe.
+            Tapi intinya — <strong>selamat hari raya</strong>.
+            Semoga lebarannya menyenangkan dan banyak ketemu orang-orang yang bikin happy jadi moodnya bagus terus.
+          </p>
+          <p>
+            Jujur di bulan ramadhan ini happy banget gara gara second account itu hahaha.
+            yang awalnya dibuat cuman mau ngikut eh malah di notice sama kamunyaa
+            <em>lebih dari expetasi sih hehe</em> — 
+          </p>
+          <p>
+            mungkin itu aja sih, ga banyak yang mau dibilang. Cuma mau bilang —
+            <strong>Makasihh banyaak  </strong>, dan semoga setelah lebaran ini dan kedepannya
+            menjadi lebih baik dan terus baik untuk kita ehmm.
+          </p>
+        </div>
+
+        <div class="pesan-sign">
+          <div class="pesan-sign-line"></div>
+          <div class="pesan-sign-name">— IrpanGallagher ✦</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DECO -->
+    <div class="deco-section reveal">
+      <div class="deco-item">
+        <span class="deco-emoji">🪔</span>
+        <div class="deco-text">Maaf lahir<br>& batin</div>
+      </div>
+      <div class="deco-item">
+        <span class="deco-emoji">🌙</span>
+        <div class="deco-text">Eid<br>Mubarak</div>
+      </div>
+      <div class="deco-item">
+        <span class="deco-emoji">🍪</span>
+        <div class="deco-text">Selamat<br>makan makan</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    Ruang Nostalgia · Beberapa hal baik layak disimpan ♡
+  </footer>
+
+  <script>
+    // ── Generate stars ──
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*100}%; left:${Math.random()*100}%;
+        --d:${2+Math.random()*4}s;
+        --min:${0.05+Math.random()*0.2};
+        --max:${0.4+Math.random()*0.6};
+        animation-delay:${Math.random()*4}s;
+      `;
+      starsEl.appendChild(s);
+    }
+
+    // ── Progress bar ──
+    const bar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      bar.style.width = (window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100) + '%';
+    });
+
+    // ── Scroll reveal ──
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // ── Navbar reveal on scroll ──
+    const floatnav = document.getElementById('floatnav');
+    const pesanSection = document.getElementById('pesan');
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          floatnav.classList.add('visible');
+        } else {
+          if (pesanSection.getBoundingClientRect().top > 0) {
+            floatnav.classList.remove('visible');
+          }
+        }
+      });
+    }, { threshold: 0.1 });
+    navObs.observe(pesanSection);
+
+    // ── Splash ──
+    const splash = document.getElementById('splash');
+    const splashBtn = document.getElementById('splashBtn');
+    const music = document.getElementById('bgMusic');
+
+    splashBtn.addEventListener('click', () => {
+      music.volume = 0.4;
+      music.play().catch(() => {});
+      splash.classList.add('hide');
+      setTimeout(() => splash.style.display = 'none', 700);
+    });
+  </script>
+</body>
+</html>
